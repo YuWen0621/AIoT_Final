@@ -12,7 +12,7 @@ from pwa.clients.cwa_client import CWAAPIError, CWAClient
 from pwa.clients.llm_client import LLMClient, build_llm_client
 from pwa.clients.mock_env_provider import TW_TZ, fetch_mock_air_quality_pool, fetch_mock_weather
 from pwa.clients.moenv_client import MOENVAPIError, MOENVClient
-from pwa.config import AppConfig, get_config
+from pwa.config import AppConfig, MAX_ITINERARY_STOPS, get_config
 from pwa.llm.explainer import GroundedExplainer
 from pwa.models import (
     DataSourceType,
@@ -59,6 +59,10 @@ def run_itinerary_pipeline(
     llm_client: LLMClient | None = None,
 ) -> PipelineExecutionOutput:
     """依選擇模式執行行程分析。Live 模式失敗時明確回報錯誤，絕不以 Mock 充當真實資料。"""
+    if len(raw_segments) > MAX_ITINERARY_STOPS:
+        raise ValueError(
+            f"單次行程最多支援 {MAX_ITINERARY_STOPS} 個停留站點（目前為 {len(raw_segments)} 站）。"
+        )
     cfg = config or get_config()
     ref_now = now or datetime.now(TW_TZ)
     itinerary_id = f"itin-{uuid.uuid4().hex[:8]}"

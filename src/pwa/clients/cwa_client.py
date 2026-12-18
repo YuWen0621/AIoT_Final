@@ -54,6 +54,15 @@ class CWAMissingKeyError(CWAAPIError):
     """缺少 CWA_API_KEY 時拋出。"""
 
 
+def _safe_http_error(exc: Exception | None) -> str:
+    """回傳不包含請求 URL 與金鑰查詢參數的安全錯誤摘要。"""
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code} ({type(exc).__name__})"
+    if exc is None:
+        return "UnknownError"
+    return type(exc).__name__
+
+
 def _get_ci(mapping: dict[str, Any], *keys: str) -> Any:
     """大小寫不敏感查詢字典欄位。"""
     lowered = {k.lower(): v for k, v in mapping.items()}
@@ -338,7 +347,7 @@ class CWAClient:
             except (httpx.HTTPError, ValueError) as exc:
                 last_exc = exc
 
-        raise CWAAPIError(f"連線中央氣象署資料集 {dataset_id} 失敗：{last_exc}")
+        raise CWAAPIError(f"連線中央氣象署資料集 {dataset_id} 失敗（{_safe_http_error(last_exc)}）。")
 
     def fetch_weather_for_segment(
         self, segment: ItinerarySegment, now: datetime

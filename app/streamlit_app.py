@@ -6,6 +6,7 @@ import copy
 import os
 import re
 import sys
+import time as time_mod
 import uuid
 from datetime import datetime, time, timedelta
 from pathlib import Path
@@ -29,7 +30,13 @@ from app.components.recommendation_cards import (  # noqa: E402
 )
 from pwa.clients.llm_client import build_llm_client  # noqa: E402
 from pwa.clients.mock_env_provider import TW_TZ  # noqa: E402
-from pwa.config import get_config  # noqa: E402
+from pwa.config import (  # noqa: E402
+    API_COOLDOWN_SECONDS,
+    MAX_ITINERARY_STOPS,
+    MAX_NL_INPUT_CHARS,
+    MAX_QA_INPUT_CHARS,
+    get_config,
+)
 from pwa.llm.explainer import GroundedExplainer  # noqa: E402
 from pwa.models import ExplicitPreferences, OutdoorExposureLevel  # noqa: E402
 from pwa.normalization.taiwan_geo import list_selectable_locations  # noqa: E402
@@ -118,6 +125,42 @@ def _init_session_state() -> None:
         st.session_state.qa_run_id = None
     if "qa_history" not in st.session_state:
         st.session_state.qa_history = []
+    if "cooldown_timestamps" not in st.session_state:
+        st.session_state.cooldown_timestamps = {}
+    if "api_in_flight" not in st.session_state:
+        st.session_state.api_in_flight = False
+    if "cooldown_notice" not in st.session_state:
+        st.session_state.cooldown_notice = None
+
+
+def _check_cooldown(bucket: str) -> bool:
+    """檢查是否處於請求處理中或 3 秒冷卻期間（不變更狀態）。"""
+    if st.session_state.api_in_flight:
+        st.session_state.cooldown_notice = "系統正在處理上一筆請求，請稍候再試。"
+        return False
+
+    now_mono = time_mod.monotonic()
+    last_ts = st.session_state.cooldown_timestamps.get(bucket)
+    if last_ts is not None and (now_mono - last_ts) < API_COOLDOWN_SECONDS:
+        remain = max(1, int(round(API_COOLDOWN_SECONDS - (now_mono - last_ts))))
+        st.session_state.cooldown_notice = f"請求過於頻繁，請稍候約 {remain} 秒再試。"
+        return False
+    return True
+
+
+def _acquire_request_slot(bucket: str) -> bool:
+    """Session 層級冷卻時間（3 秒）與重複提交防護。"""
+    if not _check_cooldown(bucket):
+        return False
+
+    st.session_state.api_in_flight = True
+    st.session_state.cooldown_timestamps[bucket] = time_mod.monotonic()
+    st.session_state.cooldown_notice = None
+    return True
+
+
+def _release_request_slot() -> None:
+    st.session_state.api_in_flight = False
 
 
 def _invalidate_analysis() -> None:
@@ -171,6 +214,11 @@ def _row_missing_fields(row: dict[str, Any]) -> list[str]:
 def _execute_analysis() -> bool:
     if not st.session_state.itinerary_rows:
         return False
+    if len(st.session_state.itinerary_rows) > MAX_ITINERARY_STOPS:
+        st.session_state.service_error = f"單次行程最多支援 {MAX_ITINERARY_STOPS} 個停留站點，請精簡後再分析。"
+        return False
+    if not _acquire_request_slot("analyze"):
+        return False
 
     cfg = get_config()
     data_mode, llm_mode = _active_backend_modes()
@@ -212,12 +260,18 @@ def _execute_analysis() -> bool:
         )
         st.session_state.last_result = None
         return False
+    except ValueError as exc:
+        st.session_state.service_error = str(exc)
+        st.session_state.last_result = None
+        return False
     except Exception:
         st.session_state.service_error = (
             "取得天氣與空氣品質資料時發生暫時性異常，請稍後再試一次。"
         )
         st.session_state.last_result = None
         return False
+    finally:
+        _release_request_slot()
 
 
 def _render_top_bar() -> None:
@@ -279,6 +333,8 @@ def _render_top_bar() -> None:
             if new_prefs != prefs:
                 st.session_state.profile = apply_preference_update(profile, new_prefs)
                 if st.session_state.step == "guide" and st.session_state.itinerary_rows:
+                    # 偏好調整立即重新計算；避免因短時間冷卻阻斷偏好切換更新
+                    st.session_state.cooldown_timestamps.pop("analyze", None)
                     _execute_analysis()
                     st.rerun()
                 else:
@@ -291,19 +347,29 @@ def _parse_and_enter_confirm(text: str) -> None:
     if not cleaned:
         st.session_state.nl_error = "請先輸入你想去的地點、時間與活動。"
         return
+    if len(cleaned) > MAX_NL_INPUT_CHARS:
+        st.session_state.nl_error = f"行程描述請勿超過 {MAX_NL_INPUT_CHARS} 字（目前為 {len(cleaned)} 字）。"
+        return
+    if not _acquire_request_slot("nl"):
+        st.session_state.nl_error = st.session_state.cooldown_notice
+        return
 
     cfg = get_config()
     _, llm_mode = _active_backend_modes()
-    llm = build_llm_client(provider=llm_mode, config=cfg)
-    res = parse_natural_language(cleaned, llm_client=llm, reference_now=datetime.now(TW_TZ))
+    try:
+        llm = build_llm_client(provider=llm_mode, config=cfg)
+        res = parse_natural_language(cleaned, llm_client=llm, reference_now=datetime.now(TW_TZ))
+    finally:
+        _release_request_slot()
 
     if not res.drafts:
-        st.session_state.nl_error = "暫時無法從這段文字辨識出行程，請換個方式描述，或改用「手動建立行程」。"
+        err_msg = "；".join(res.warnings) if res.warnings else "暫時無法從這段文字辨識出行程，請換個方式描述，或改用「手動建立行程」。"
+        st.session_state.nl_error = err_msg
         return
 
     # 僅更新 draft_rows，確認前絕不更動原本正式行程 itinerary_rows
     new_drafts = _drafts_to_confirm_rows(res.drafts)
-    st.session_state.nl_error = None
+    st.session_state.nl_error = "；".join(res.warnings) if res.warnings else None
     st.session_state.draft_rows = new_drafts
     st.session_state.draft_origin = "new_parsed"
     st.session_state.merge_strategy = "replace"
@@ -328,6 +394,7 @@ def _render_stage_create() -> None:
         nl_text = st.text_area(
             "告訴我你的行程",
             key="nl_input",
+            max_chars=MAX_NL_INPUT_CHARS,
             placeholder="例如：明天早上九點到臺中市南區上課，下午兩點到五點去彰化市逛街，晚上七點回臺中吃飯。",
             height=110,
         )
@@ -469,8 +536,10 @@ def _render_stage_confirm() -> None:
                             st.session_state.editing_idx = None
                             st.rerun()
 
-    # 補充新站點
-    if not st.session_state.show_add_stop:
+    # 補充新站點（受限於單次最多 10 站）
+    if len(rows) >= MAX_ITINERARY_STOPS:
+        st.caption(f"已達單次行程上限（最多 {MAX_ITINERARY_STOPS} 站），若需新增請先移除不需要的站點。")
+    elif not st.session_state.show_add_stop:
         if st.button("＋ 新增其他站點", key="open_add_stop"):
             st.session_state.show_add_stop = True
             st.rerun()
@@ -498,7 +567,9 @@ def _render_stage_confirm() -> None:
 
                 b_add, b_cancel = st.columns([1.6, 4.4])
                 if b_add.form_submit_button("加入草稿", type="primary", use_container_width=True):
-                    if add_end <= add_start:
+                    if len(st.session_state.draft_rows) >= MAX_ITINERARY_STOPS:
+                        st.error(f"單次行程最多 {MAX_ITINERARY_STOPS} 站，無法再新增站點。")
+                    elif add_end <= add_start:
                         st.error("結束時間必須晚於開始時間。")
                     else:
                         st.session_state.draft_rows.append(
@@ -548,8 +619,19 @@ def _render_stage_confirm() -> None:
             )
             st.session_state.merge_strategy = chosen
 
+    append_total = (
+        len(st.session_state.itinerary_rows) + len(rows)
+        if (is_new_incoming and st.session_state.merge_strategy == "append")
+        else len(rows)
+    )
+    exceeds_max_stops = append_total > MAX_ITINERARY_STOPS
+    if exceeds_max_stops:
+        st.warning(
+            f"合併後總計 {append_total} 站，已超過單次行程上限（最多 {MAX_ITINERARY_STOPS} 站）。請改選「取代原本行程」或移除部分站點。"
+        )
+
     st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
-    all_ready = bool(rows) and all(not _row_missing_fields(r) for r in rows)
+    all_ready = bool(rows) and all(not _row_missing_fields(r) for r in rows) and not exceeds_max_stops
 
     if has_existing:
         back_col, cancel_col, go_col = st.columns([1.3, 1.7, 2.8])
@@ -580,10 +662,17 @@ def _render_stage_confirm() -> None:
     ):
         committed = copy.deepcopy(rows)
         if is_new_incoming and st.session_state.merge_strategy == "append":
-            st.session_state.itinerary_rows = copy.deepcopy(st.session_state.itinerary_rows) + committed
+            candidate_rows = copy.deepcopy(st.session_state.itinerary_rows) + committed
         else:
-            st.session_state.itinerary_rows = committed
+            candidate_rows = committed
 
+        if len(candidate_rows) > MAX_ITINERARY_STOPS:
+            st.error(f"單次行程最多支援 {MAX_ITINERARY_STOPS} 站，請減少站點後再確認。")
+            return
+        if not _check_cooldown("analyze"):
+            st.rerun()
+
+        st.session_state.itinerary_rows = candidate_rows
         st.session_state.draft_rows = []
         st.session_state.editing_idx = None
         st.session_state.show_add_stop = False
@@ -591,6 +680,9 @@ def _render_stage_confirm() -> None:
         _execute_analysis()
         st.session_state.step = "guide"
         st.rerun()
+
+    if st.session_state.cooldown_notice and st.session_state.step == "confirm":
+        st.info(st.session_state.cooldown_notice)
 
     if rows and not all_ready:
         st.caption("請先確認或補齊標示黃色提示的站點欄位，才能產生出門指南。")
@@ -616,29 +708,38 @@ def _ask_assistant(rec, question_text: str) -> None:
     q = question_text.strip()
     if not q:
         return
+    if len(q) > MAX_QA_INPUT_CHARS:
+        st.session_state.cooldown_notice = f"提問請勿超過 {MAX_QA_INPUT_CHARS} 字（目前為 {len(q)} 字）。"
+        return
     if st.session_state.qa_run_id != rec.run_id:
         st.session_state.qa_run_id = rec.run_id
         st.session_state.qa_history = []
+    if not _acquire_request_slot("qa"):
+        return
 
     cfg = get_config()
     _, llm_mode = _active_backend_modes()
-    llm = build_llm_client(provider=llm_mode, config=cfg)
-    explainer = GroundedExplainer(llm_client=llm)
+    try:
+        llm = build_llm_client(provider=llm_mode, config=cfg)
+        explainer = GroundedExplainer(llm_client=llm)
 
-    prior_turns = [
-        {"role": t["role"], "content": t["content"]}
-        for t in st.session_state.qa_history
-    ]
-    ans = explainer.answer_question(
-        rec,
-        q,
-        chat_history=prior_turns,
-        profile=st.session_state.profile,
-    )
+        # 畫面保留完整 qa_history，後端 GeminiLLMClient 會自動裁切最近 8 輪送出
+        prior_turns = [
+            {"role": t["role"], "content": t["content"]}
+            for t in st.session_state.qa_history
+        ]
+        ans = explainer.answer_question(
+            rec,
+            q,
+            chat_history=prior_turns,
+            profile=st.session_state.profile,
+        )
 
-    reply_text = re.sub(r"（規則[：:]\s*`?[A-Z0-9_]+`?）", "", ans.summary_text).strip()
-    st.session_state.qa_history.append({"role": "user", "content": q})
-    st.session_state.qa_history.append({"role": "assistant", "content": reply_text})
+        reply_text = re.sub(r"（規則[：:]\s*`?[A-Z0-9_]+`?）", "", ans.summary_text).strip()
+        st.session_state.qa_history.append({"role": "user", "content": q})
+        st.session_state.qa_history.append({"role": "assistant", "content": reply_text})
+    finally:
+        _release_request_slot()
 
 
 def _render_stage_guide() -> None:
@@ -710,10 +811,14 @@ def _render_stage_guide() -> None:
             with st.chat_message(turn["role"]):
                 st.markdown(turn["content"])
 
+    if st.session_state.cooldown_notice and st.session_state.step == "guide":
+        st.info(st.session_state.cooldown_notice)
+
     with st.form("qa_chat_form", clear_on_submit=True):
         in_col, send_col, clr_col = st.columns([4.6, 1.2, 1.2])
         user_q = in_col.text_input(
             "想問什麼？",
+            max_chars=MAX_QA_INPUT_CHARS,
             placeholder="例如：下午出門需要擦防曬嗎？或 這趟適合騎車嗎？",
             label_visibility="collapsed",
         )

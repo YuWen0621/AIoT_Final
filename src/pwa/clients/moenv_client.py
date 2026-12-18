@@ -23,6 +23,15 @@ class MOENVMissingKeyError(MOENVAPIError):
     """缺少 MOENV_API_KEY 時拋出。"""
 
 
+def _safe_http_error(exc: Exception | None) -> str:
+    """回傳不包含請求 URL 與金鑰查詢參數的安全錯誤摘要。"""
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code} ({type(exc).__name__})"
+    if exc is None:
+        return "UnknownError"
+    return type(exc).__name__
+
+
 def _ci_dict(record: dict[str, Any]) -> dict[str, Any]:
     return {str(k).lower(): v for k, v in record.items()}
 
@@ -265,7 +274,7 @@ class MOENVClient:
             except (httpx.HTTPError, ValueError) as exc:
                 last_exc = exc
 
-        raise MOENVAPIError(f"連線環境部資料集 {data_id} 失敗：{last_exc}")
+        raise MOENVAPIError(f"連線環境部資料集 {data_id} 失敗（{_safe_http_error(last_exc)}）。")
 
     def fetch_realtime_stations(self) -> list[dict[str, Any]]:
         """取得全臺環境部即時空氣品質測站資料（AQX_P_432）。"""

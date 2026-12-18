@@ -8,7 +8,7 @@ from typing import Any, Protocol
 
 import httpx
 
-from pwa.config import AppConfig, DEFAULT_GEMINI_MODEL, get_config
+from pwa.config import AppConfig, DEFAULT_GEMINI_MODEL, MAX_LLM_HISTORY_TURNS, get_config
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -78,7 +78,9 @@ class GeminiLLMClient:
     ) -> list[dict[str, Any]]:
         contents: list[dict[str, Any]] = []
         if history:
-            for turn in history:
+            # 僅送出最近 N 輪對話至 LLM，降低 token 消耗與提示注入累積風險
+            recent_history = history[-(MAX_LLM_HISTORY_TURNS * 2) :]
+            for turn in recent_history:
                 role = "model" if turn.get("role") == "assistant" else "user"
                 text = (turn.get("content") or "").strip()
                 if text:

@@ -13,6 +13,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # 單一集中預設之 Google Gemini 免費額度輕量級模型，可透過環境變數或 Secrets 之 LLM_MODEL 覆寫
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+# 安全防護與資源使用上限
+MAX_NL_INPUT_CHARS = 500
+MAX_QA_INPUT_CHARS = 300
+MAX_ITINERARY_STOPS = 10
+MAX_LLM_HISTORY_TURNS = 8
+API_COOLDOWN_SECONDS = 3.0
+
 
 def _read_setting(key: str, default: str = "") -> str:
     """依序從系統環境變數 / .env 及 Streamlit Secrets 讀取設定，缺少 secrets.toml 時不中斷。"""

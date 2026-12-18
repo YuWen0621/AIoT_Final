@@ -130,4 +130,12 @@ class FidelityVerifier:
         ):
             errors.append("所有站點皆無可用空品資料，不得宣稱空品良好或正常。")
 
+        # 5. 防止提示注入誘使 AI 輸出未經授權之外部網址或 Markdown 超連結
+        if re.search(
+            r"(?:https?://|www\.)\S+|\[[^\]]+\]\(\s*https?://[^)]+\)",
+            text,
+            flags=re.IGNORECASE,
+        ):
+            errors.append("偵測到非預期之外部連結或網址。")
+
         return VerificationResult(passed=len(errors) == 0, reasons=errors)
