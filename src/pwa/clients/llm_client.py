@@ -4,11 +4,21 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any, Protocol
+import threading
+import time
+from collections import deque
+from typing import Any, Callable, Protocol
 
 import httpx
 
-from pwa.config import AppConfig, DEFAULT_GEMINI_MODEL, MAX_LLM_HISTORY_TURNS, get_config
+from pwa.config import (
+    AppConfig,
+    DEFAULT_GEMINI_MODEL,
+    GEMINI_RATE_WINDOW_SECONDS,
+    GEMINI_RPM_LIMIT,
+    MAX_LLM_HISTORY_TURNS,
+    get_config,
+)
 
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -55,6 +65,64 @@ def _strip_json_fences(raw_text: str) -> str:
     return text
 
 
+class SlidingWindowRateLimiter:
+    """跨 Session 共用、執行緒安全的滑動視窗頻率限制器。"""
+
+    def __init__(
+        self,
+        max_requests: int = GEMINI_RPM_LIMIT,
+        window_seconds: float = GEMINI_RATE_WINDOW_SECONDS,
+        clock: Callable[[], float] | None = None,
+    ) -> None:
+        self.max_requests = max(1, int(max_requests))
+        self.window_seconds = max(1.0, float(window_seconds))
+        self._clock = clock or time.monotonic
+        self._lock = threading.Lock()
+        self._timestamps: deque[float] = deque()
+
+    def _prune(self, now: float) -> None:
+        cutoff = now - self.window_seconds
+        while self._timestamps and self._timestamps[0] <= cutoff:
+            self._timestamps.popleft()
+
+    def acquire(self) -> tuple[bool, float]:
+        """嘗試取得一次實際 HTTP 請求額度；回傳 (是否允許, 建議等待秒數)。"""
+        with self._lock:
+            now = self._clock()
+            self._prune(now)
+            if len(self._timestamps) >= self.max_requests:
+                oldest = self._timestamps[0]
+                retry_after = max(1.0, self.window_seconds - (now - oldest))
+                return False, retry_after
+            self._timestamps.append(now)
+            return True, 0.0
+
+    def remaining(self) -> int:
+        with self._lock:
+            self._prune(self._clock())
+            return max(0, self.max_requests - len(self._timestamps))
+
+    def reset(self) -> None:
+        with self._lock:
+            self._timestamps.clear()
+
+
+_SHARED_LIMITER_LOCK = threading.Lock()
+_SHARED_GEMINI_RATE_LIMITER: SlidingWindowRateLimiter | None = None
+
+
+def get_shared_gemini_rate_limiter() -> SlidingWindowRateLimiter:
+    """取得跨 Streamlit Session 共用的 Gemini RPM 頻率限制器（12 次 / 60 秒）。"""
+    global _SHARED_GEMINI_RATE_LIMITER
+    with _SHARED_LIMITER_LOCK:
+        if _SHARED_GEMINI_RATE_LIMITER is None:
+            _SHARED_GEMINI_RATE_LIMITER = SlidingWindowRateLimiter(
+                max_requests=GEMINI_RPM_LIMIT,
+                window_seconds=GEMINI_RATE_WINDOW_SECONDS,
+            )
+        return _SHARED_GEMINI_RATE_LIMITER
+
+
 class GeminiLLMClient:
     """Google Gemini API 客戶端（透過 REST v1beta 串接，不洩漏任何 API Key）。"""
 
@@ -65,11 +133,17 @@ class GeminiLLMClient:
         config: AppConfig | None = None,
         http_client: httpx.Client | None = None,
         timeout_seconds: float = 20.0,
+        rate_limiter: SlidingWindowRateLimiter | None = None,
+        max_transient_retries: int = 1,
+        retry_delay_seconds: float = 0.25,
     ) -> None:
         self.config = config or get_config()
         self.model_name = self.config.llm_model.strip() or DEFAULT_GEMINI_MODEL
         self._external_client = http_client
         self.timeout_seconds = timeout_seconds
+        self.rate_limiter = rate_limiter or get_shared_gemini_rate_limiter()
+        self.max_transient_retries = max(0, min(2, int(max_transient_retries)))
+        self.retry_delay_seconds = max(0.0, float(retry_delay_seconds))
 
     def _build_contents(
         self,
@@ -111,21 +185,40 @@ class GeminiLLMClient:
         if expect_json:
             body["generationConfig"] = {"responseMimeType": "application/json"}
 
-        try:
-            if self._external_client is not None:
-                resp = self._external_client.post(url, headers=headers, json=body)
-            else:
-                with httpx.Client(timeout=self.timeout_seconds) as client:
-                    resp = client.post(url, headers=headers, json=body)
-        except httpx.TimeoutException as exc:
-            raise LLMTimeoutError("Google Gemini API 連線逾時，已啟用確定性退回保護。") from exc
-        except httpx.HTTPError as exc:
-            raise LLMError(f"Google Gemini API 連線失敗：{type(exc).__name__}") from exc
+        resp: httpx.Response | None = None
+        total_attempts = 1 + self.max_transient_retries
+        for attempt in range(total_attempts):
+            allowed, retry_after = self.rate_limiter.acquire()
+            if not allowed:
+                wait_sec = max(1, int(round(retry_after)))
+                raise LLMQuotaError(
+                    f"目前 AI 助理每分鐘請求次數已達上限，請稍候約 {wait_sec} 秒後再試，系統已自動提供離線規則建議。"
+                )
 
+            try:
+                if self._external_client is not None:
+                    resp = self._external_client.post(url, headers=headers, json=body)
+                else:
+                    with httpx.Client(timeout=self.timeout_seconds) as client:
+                        resp = client.post(url, headers=headers, json=body)
+            except httpx.TimeoutException as exc:
+                raise LLMTimeoutError("Google Gemini API 連線逾時，已啟用確定性退回保護。") from exc
+            except httpx.HTTPError as exc:
+                raise LLMError(f"Google Gemini API 連線失敗：{type(exc).__name__}") from exc
+
+            if resp.status_code == 503 and attempt < total_attempts - 1:
+                if self.retry_delay_seconds > 0:
+                    time.sleep(self.retry_delay_seconds)
+                continue
+            break
+
+        assert resp is not None
         if resp.status_code in {401, 403}:
             raise LLMError("Google Gemini API 金鑰無效或權限不足，請檢查 .env 中的 LLM_API_KEY。")
         if resp.status_code == 429:
             raise LLMQuotaError("Google Gemini API 已達免費額度或速率限制（429），已自動退回。")
+        if resp.status_code == 503:
+            raise LLMError("Google Gemini 服務目前暫時忙碌（503），已自動改用離線保護模式。")
         if resp.status_code == 404:
             raise LLMError(
                 f"找不到指定的 Gemini 模型（{self.model_name}），請確認 .env 中的 LLM_MODEL 設定。"

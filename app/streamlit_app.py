@@ -32,6 +32,7 @@ from pwa.clients.llm_client import build_llm_client  # noqa: E402
 from pwa.clients.mock_env_provider import TW_TZ  # noqa: E402
 from pwa.config import (  # noqa: E402
     API_COOLDOWN_SECONDS,
+    IN_FLIGHT_STALE_SECONDS,
     MAX_ITINERARY_STOPS,
     MAX_NL_INPUT_CHARS,
     MAX_QA_INPUT_CHARS,
@@ -113,6 +114,8 @@ def _init_session_state() -> None:
         st.session_state.nl_input = ""
     if "nl_error" not in st.session_state:
         st.session_state.nl_error = None
+    if "confirm_notice" not in st.session_state:
+        st.session_state.confirm_notice = None
     if "editing_idx" not in st.session_state:
         st.session_state.editing_idx = None
     if "show_add_stop" not in st.session_state:
@@ -127,40 +130,92 @@ def _init_session_state() -> None:
         st.session_state.qa_history = []
     if "cooldown_timestamps" not in st.session_state:
         st.session_state.cooldown_timestamps = {}
-    if "api_in_flight" not in st.session_state:
-        st.session_state.api_in_flight = False
-    if "cooldown_notice" not in st.session_state:
-        st.session_state.cooldown_notice = None
+    if "in_flight_locks" not in st.session_state:
+        # 依功能分桶記錄 (token, monotonic_ts)，避免單一請求中斷鎖死所有操作
+        st.session_state.in_flight_locks = {}
+    if "cooldown_notices" not in st.session_state:
+        st.session_state.cooldown_notices = {}
+
+
+def _clear_transient_notices() -> None:
+    """切換頁面或離開當前步驟時清除暫時性錯誤與冷卻提示，避免過期警告殘留。"""
+    st.session_state.nl_error = None
+    st.session_state.confirm_notice = None
+    st.session_state.cooldown_notices = {}
+
+
+def _consume_cooldown_notice(bucket: str) -> str | None:
+    notices = st.session_state.get("cooldown_notices")
+    if isinstance(notices, dict):
+        return notices.pop(bucket, None)
+    return None
+
+
+def _busy_or_cooldown_message(bucket: str, *, in_flight: bool) -> str:
+    if bucket == "qa":
+        return "請等待回應完成，不要連續點按快捷提問或發送訊息，請稍後再重新點按快捷提問或發送訊息。"
+    if in_flight:
+        return "上一筆請求仍在處理中，請等待完成後再重新點按。"
+    return "請求過於頻繁，請稍後再重新點按。"
 
 
 def _check_cooldown(bucket: str) -> bool:
-    """檢查是否處於請求處理中或 3 秒冷卻期間（不變更狀態）。"""
-    if st.session_state.api_in_flight:
-        st.session_state.cooldown_notice = "系統正在處理上一筆請求，請稍候再試。"
-        return False
-
+    """檢查指定功能是否處於處理中或 3 秒冷卻期間（自動回收逾時殘留鎖）。"""
     now_mono = time_mod.monotonic()
+    locks: dict[str, tuple[str, float]] = st.session_state.in_flight_locks
+    active = locks.get(bucket)
+    if active is not None:
+        _, started_at = active
+        elapsed = now_mono - started_at
+        if elapsed >= IN_FLIGHT_STALE_SECONDS:
+            locks.pop(bucket, None)
+        else:
+            st.session_state.cooldown_notices[bucket] = _busy_or_cooldown_message(
+                bucket, in_flight=True
+            )
+            return False
+
     last_ts = st.session_state.cooldown_timestamps.get(bucket)
     if last_ts is not None and (now_mono - last_ts) < API_COOLDOWN_SECONDS:
-        remain = max(1, int(round(API_COOLDOWN_SECONDS - (now_mono - last_ts))))
-        st.session_state.cooldown_notice = f"請求過於頻繁，請稍候約 {remain} 秒再試。"
+        st.session_state.cooldown_notices[bucket] = _busy_or_cooldown_message(
+            bucket, in_flight=False
+        )
         return False
+
+    st.session_state.cooldown_notices.pop(bucket, None)
     return True
 
 
-def _acquire_request_slot(bucket: str) -> bool:
-    """Session 層級冷卻時間（3 秒）與重複提交防護。"""
+def _acquire_request_slot(bucket: str) -> tuple[str, dict[str, tuple[str, float]]] | None:
+    """取得分桶請求鎖與冷卻額度，失敗回傳 None。"""
     if not _check_cooldown(bucket):
-        return False
+        return None
 
-    st.session_state.api_in_flight = True
-    st.session_state.cooldown_timestamps[bucket] = time_mod.monotonic()
-    st.session_state.cooldown_notice = None
-    return True
+    locks: dict[str, tuple[str, float]] = st.session_state.in_flight_locks
+    token = uuid.uuid4().hex
+    now_mono = time_mod.monotonic()
+    locks[bucket] = (token, now_mono)
+    st.session_state.cooldown_timestamps[bucket] = now_mono
+    st.session_state.cooldown_notices.pop(bucket, None)
+    return token, locks
 
 
-def _release_request_slot() -> None:
-    st.session_state.api_in_flight = False
+def _release_request_slot(
+    bucket: str,
+    slot: tuple[str, dict[str, tuple[str, float]]] | None,
+) -> None:
+    """僅釋放與本次 token 相符的鎖；直接操作字典參考以確保流程中斷時仍能安全釋放。"""
+    if slot is None:
+        return
+    token, locks = slot
+    cur = locks.get(bucket)
+    if cur is not None and cur[0] == token:
+        locks.pop(bucket, None)
+    state_locks = st.session_state.get("in_flight_locks")
+    if isinstance(state_locks, dict) and state_locks is not locks:
+        state_cur = state_locks.get(bucket)
+        if state_cur is not None and state_cur[0] == token:
+            state_locks.pop(bucket, None)
 
 
 def _invalidate_analysis() -> None:
@@ -217,7 +272,8 @@ def _execute_analysis() -> bool:
     if len(st.session_state.itinerary_rows) > MAX_ITINERARY_STOPS:
         st.session_state.service_error = f"單次行程最多支援 {MAX_ITINERARY_STOPS} 個停留站點，請精簡後再分析。"
         return False
-    if not _acquire_request_slot("analyze"):
+    slot = _acquire_request_slot("analyze")
+    if slot is None:
         return False
 
     cfg = get_config()
@@ -271,7 +327,7 @@ def _execute_analysis() -> bool:
         st.session_state.last_result = None
         return False
     finally:
-        _release_request_slot()
+        _release_request_slot("analyze", slot)
 
 
 def _render_top_bar() -> None:
@@ -346,12 +402,16 @@ def _parse_and_enter_confirm(text: str) -> None:
     cleaned = text.strip()
     if not cleaned:
         st.session_state.nl_error = "請先輸入你想去的地點、時間與活動。"
+        st.rerun()
         return
     if len(cleaned) > MAX_NL_INPUT_CHARS:
         st.session_state.nl_error = f"行程描述請勿超過 {MAX_NL_INPUT_CHARS} 字（目前為 {len(cleaned)} 字）。"
+        st.rerun()
         return
-    if not _acquire_request_slot("nl"):
-        st.session_state.nl_error = st.session_state.cooldown_notice
+    slot = _acquire_request_slot("nl")
+    if slot is None:
+        st.session_state.nl_error = _consume_cooldown_notice("nl")
+        st.rerun()
         return
 
     cfg = get_config()
@@ -359,17 +419,24 @@ def _parse_and_enter_confirm(text: str) -> None:
     try:
         llm = build_llm_client(provider=llm_mode, config=cfg)
         res = parse_natural_language(cleaned, llm_client=llm, reference_now=datetime.now(TW_TZ))
+    except Exception:
+        st.session_state.nl_error = "解析行程時發生暫時性異常，請稍後再試或改用「手動建立行程」。"
+        st.rerun()
+        return
     finally:
-        _release_request_slot()
+        _release_request_slot("nl", slot)
 
     if not res.drafts:
         err_msg = "；".join(res.warnings) if res.warnings else "暫時無法從這段文字辨識出行程，請換個方式描述，或改用「手動建立行程」。"
         st.session_state.nl_error = err_msg
+        st.rerun()
         return
 
-    # 僅更新 draft_rows，確認前絕不更動原本正式行程 itinerary_rows
+    # 僅更新 draft_rows，確認前絕不更動原本正式行程 itinerary_rows；解析警示僅於確認頁顯示
     new_drafts = _drafts_to_confirm_rows(res.drafts)
-    st.session_state.nl_error = "；".join(res.warnings) if res.warnings else None
+    st.session_state.nl_error = None
+    st.session_state.cooldown_notices.pop("nl", None)
+    st.session_state.confirm_notice = "；".join(res.warnings) if res.warnings else None
     st.session_state.draft_rows = new_drafts
     st.session_state.draft_origin = "new_parsed"
     st.session_state.merge_strategy = "replace"
@@ -399,7 +466,9 @@ def _render_stage_create() -> None:
             height=110,
         )
         if st.session_state.nl_error:
-            st.warning(st.session_state.nl_error)
+            err_notice = st.session_state.nl_error
+            st.session_state.nl_error = None
+            st.warning(err_notice)
 
         c_cta, c_man = st.columns([2.5, 1.5])
         with c_cta:
@@ -407,7 +476,7 @@ def _render_stage_create() -> None:
                 _parse_and_enter_confirm(nl_text)
         with c_man:
             if st.button("手動建立行程", use_container_width=True, key="btn_go_manual"):
-                st.session_state.nl_error = None
+                _clear_transient_notices()
                 st.session_state.draft_rows = []
                 st.session_state.draft_origin = "manual"
                 st.session_state.merge_strategy = "replace"
@@ -438,6 +507,9 @@ def _render_stage_confirm() -> None:
     else:
         st.markdown("### 確認你的行程細節")
         st.caption("請確認每一站的地點、起訖時間與活動，確認無誤後即可查看專屬出門指南。")
+
+    if st.session_state.confirm_notice:
+        st.warning(st.session_state.confirm_notice)
 
     rows = st.session_state.draft_rows
     if not rows:
@@ -640,7 +712,10 @@ def _render_stage_confirm() -> None:
         cancel_col = None
 
     if back_col.button("← 返回首頁", use_container_width=True, key="btn_back_create"):
+        _clear_transient_notices()
         st.session_state.draft_rows = []
+        st.session_state.editing_idx = None
+        st.session_state.show_add_stop = False
         st.session_state.step = "create"
         st.rerun()
 
@@ -648,6 +723,7 @@ def _render_stage_confirm() -> None:
         "取消並保留原本行程", use_container_width=True, key="btn_cancel_draft"
     ):
         # 捨棄草稿，保留原本正式行程不變並回到出門指南
+        _clear_transient_notices()
         st.session_state.draft_rows = []
         st.session_state.editing_idx = None
         st.session_state.step = "guide"
@@ -672,6 +748,7 @@ def _render_stage_confirm() -> None:
         if not _check_cooldown("analyze"):
             st.rerun()
 
+        _clear_transient_notices()
         st.session_state.itinerary_rows = candidate_rows
         st.session_state.draft_rows = []
         st.session_state.editing_idx = None
@@ -681,8 +758,9 @@ def _render_stage_confirm() -> None:
         st.session_state.step = "guide"
         st.rerun()
 
-    if st.session_state.cooldown_notice and st.session_state.step == "confirm":
-        st.info(st.session_state.cooldown_notice)
+    confirm_cd = _consume_cooldown_notice("analyze")
+    if confirm_cd and st.session_state.step == "confirm":
+        st.info(confirm_cd)
 
     if rows and not all_ready:
         st.caption("請先確認或補齊標示黃色提示的站點欄位，才能產生出門指南。")
@@ -709,12 +787,13 @@ def _ask_assistant(rec, question_text: str) -> None:
     if not q:
         return
     if len(q) > MAX_QA_INPUT_CHARS:
-        st.session_state.cooldown_notice = f"提問請勿超過 {MAX_QA_INPUT_CHARS} 字（目前為 {len(q)} 字）。"
+        st.session_state.cooldown_notices["qa"] = f"提問請勿超過 {MAX_QA_INPUT_CHARS} 字（目前為 {len(q)} 字）。"
         return
     if st.session_state.qa_run_id != rec.run_id:
         st.session_state.qa_run_id = rec.run_id
         st.session_state.qa_history = []
-    if not _acquire_request_slot("qa"):
+    slot = _acquire_request_slot("qa")
+    if slot is None:
         return
 
     cfg = get_config()
@@ -738,8 +817,10 @@ def _ask_assistant(rec, question_text: str) -> None:
         reply_text = re.sub(r"（規則[：:]\s*`?[A-Z0-9_]+`?）", "", ans.summary_text).strip()
         st.session_state.qa_history.append({"role": "user", "content": q})
         st.session_state.qa_history.append({"role": "assistant", "content": reply_text})
+    except Exception:
+        st.session_state.cooldown_notices["qa"] = "天氣助理暫時忙碌中，請稍候再試一次。"
     finally:
-        _release_request_slot()
+        _release_request_slot("qa", slot)
 
 
 def _render_stage_guide() -> None:
@@ -751,6 +832,7 @@ def _render_stage_guide() -> None:
     with top_l:
         st.caption(f"目前共有 {len(st.session_state.itinerary_rows)} 個已確認停留站點")
     if top_r1.button("修改行程", use_container_width=True, key="btn_edit_trip"):
+        _clear_transient_notices()
         st.session_state.draft_rows = copy.deepcopy(st.session_state.itinerary_rows)
         st.session_state.draft_origin = "edit_existing"
         st.session_state.editing_idx = None
@@ -759,9 +841,9 @@ def _render_stage_guide() -> None:
         st.rerun()
     if top_r2.button("規劃新行程", use_container_width=True, key="btn_new_trip"):
         # 保留原本正式行程於背景，直到使用者確認新草稿取代／追加
+        _clear_transient_notices()
         st.session_state.draft_rows = []
         st.session_state.nl_input = ""
-        st.session_state.nl_error = None
         st.session_state.editing_idx = None
         st.session_state.show_add_stop = False
         st.session_state.step = "create"
@@ -811,8 +893,9 @@ def _render_stage_guide() -> None:
             with st.chat_message(turn["role"]):
                 st.markdown(turn["content"])
 
-    if st.session_state.cooldown_notice and st.session_state.step == "guide":
-        st.info(st.session_state.cooldown_notice)
+    qa_notice = _consume_cooldown_notice("qa")
+    if qa_notice and st.session_state.step == "guide":
+        st.info(qa_notice)
 
     with st.form("qa_chat_form", clear_on_submit=True):
         in_col, send_col, clr_col = st.columns([4.6, 1.2, 1.2])
