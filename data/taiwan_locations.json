@@ -1,0 +1,2578 @@
+[
+  {
+    "county": "宜蘭縣",
+    "township": "宜蘭市",
+    "air_quality_area": "宜蘭",
+    "lat": 24.75371,
+    "lon": 121.74508
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "羅東鎮",
+    "air_quality_area": "宜蘭",
+    "lat": 24.67867,
+    "lon": 121.75876
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "蘇澳鎮",
+    "air_quality_area": "宜蘭",
+    "lat": 24.59623,
+    "lon": 121.83384
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "頭城鎮",
+    "air_quality_area": "宜蘭",
+    "lat": 24.86107,
+    "lon": 121.81526
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "礁溪鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.82532,
+    "lon": 121.76317
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "壯圍鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.74871,
+    "lon": 121.77741
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "員山鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.74527,
+    "lon": 121.71512
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "冬山鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.63632,
+    "lon": 121.78401
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "五結鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.68657,
+    "lon": 121.79009
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "三星鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.66737,
+    "lon": 121.64567
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "大同鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.67902,
+    "lon": 121.60106
+  },
+  {
+    "county": "宜蘭縣",
+    "township": "南澳鄉",
+    "air_quality_area": "宜蘭",
+    "lat": 24.46788,
+    "lon": 121.79591
+  },
+  {
+    "county": "桃園市",
+    "township": "桃園區",
+    "air_quality_area": "北部",
+    "lat": 24.99572,
+    "lon": 121.29345
+  },
+  {
+    "county": "桃園市",
+    "township": "中壢區",
+    "air_quality_area": "北部",
+    "lat": 24.96749,
+    "lon": 121.21692
+  },
+  {
+    "county": "桃園市",
+    "township": "大溪區",
+    "air_quality_area": "北部",
+    "lat": 24.88229,
+    "lon": 121.27891
+  },
+  {
+    "county": "桃園市",
+    "township": "楊梅區",
+    "air_quality_area": "北部",
+    "lat": 24.90937,
+    "lon": 121.13764
+  },
+  {
+    "county": "桃園市",
+    "township": "蘆竹區",
+    "air_quality_area": "北部",
+    "lat": 25.04875,
+    "lon": 121.28705
+  },
+  {
+    "county": "桃園市",
+    "township": "大園區",
+    "air_quality_area": "北部",
+    "lat": 25.0657,
+    "lon": 121.18725
+  },
+  {
+    "county": "桃園市",
+    "township": "龜山區",
+    "air_quality_area": "北部",
+    "lat": 24.99433,
+    "lon": 121.32969
+  },
+  {
+    "county": "桃園市",
+    "township": "八德區",
+    "air_quality_area": "北部",
+    "lat": 24.93072,
+    "lon": 121.27639
+  },
+  {
+    "county": "桃園市",
+    "township": "龍潭區",
+    "air_quality_area": "北部",
+    "lat": 24.87257,
+    "lon": 121.2141
+  },
+  {
+    "county": "桃園市",
+    "township": "平鎮區",
+    "air_quality_area": "北部",
+    "lat": 24.94738,
+    "lon": 121.21
+  },
+  {
+    "county": "桃園市",
+    "township": "新屋區",
+    "air_quality_area": "北部",
+    "lat": 24.97433,
+    "lon": 121.09732
+  },
+  {
+    "county": "桃園市",
+    "township": "觀音區",
+    "air_quality_area": "北部",
+    "lat": 25.0382,
+    "lon": 121.07365
+  },
+  {
+    "county": "桃園市",
+    "township": "復興區",
+    "air_quality_area": "北部",
+    "lat": 24.82034,
+    "lon": 121.34341
+  },
+  {
+    "county": "新竹縣",
+    "township": "竹北市",
+    "air_quality_area": "竹苗",
+    "lat": 24.84125,
+    "lon": 120.9957
+  },
+  {
+    "county": "新竹縣",
+    "township": "竹東鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.7385,
+    "lon": 121.08354
+  },
+  {
+    "county": "新竹縣",
+    "township": "新埔鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.82966,
+    "lon": 121.06309
+  },
+  {
+    "county": "新竹縣",
+    "township": "關西鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.79417,
+    "lon": 121.16761
+  },
+  {
+    "county": "新竹縣",
+    "township": "湖口鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.90269,
+    "lon": 121.0398
+  },
+  {
+    "county": "新竹縣",
+    "township": "新豐鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.90253,
+    "lon": 120.97725
+  },
+  {
+    "county": "新竹縣",
+    "township": "芎林鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.77509,
+    "lon": 121.07366
+  },
+  {
+    "county": "新竹縣",
+    "township": "橫山鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.7186,
+    "lon": 121.13329
+  },
+  {
+    "county": "新竹縣",
+    "township": "北埔鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.70373,
+    "lon": 121.04823
+  },
+  {
+    "county": "新竹縣",
+    "township": "寶山鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.76737,
+    "lon": 120.98297
+  },
+  {
+    "county": "新竹縣",
+    "township": "峨眉鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.69053,
+    "lon": 121.01137
+  },
+  {
+    "county": "新竹縣",
+    "township": "尖石鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.707,
+    "lon": 121.19328
+  },
+  {
+    "county": "新竹縣",
+    "township": "五峰鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.63392,
+    "lon": 121.11136
+  },
+  {
+    "county": "苗栗縣",
+    "township": "苗栗市",
+    "air_quality_area": "竹苗",
+    "lat": 24.56333,
+    "lon": 120.81097
+  },
+  {
+    "county": "苗栗縣",
+    "township": "苑裡鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.44142,
+    "lon": 120.64496
+  },
+  {
+    "county": "苗栗縣",
+    "township": "通霄鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.49307,
+    "lon": 120.67611
+  },
+  {
+    "county": "苗栗縣",
+    "township": "竹南鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.68565,
+    "lon": 120.86529
+  },
+  {
+    "county": "苗栗縣",
+    "township": "頭份市",
+    "air_quality_area": "竹苗",
+    "lat": 24.68792,
+    "lon": 120.90477
+  },
+  {
+    "county": "苗栗縣",
+    "township": "後龍鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.61543,
+    "lon": 120.78385
+  },
+  {
+    "county": "苗栗縣",
+    "township": "卓蘭鎮",
+    "air_quality_area": "竹苗",
+    "lat": 24.31465,
+    "lon": 120.8164
+  },
+  {
+    "county": "苗栗縣",
+    "township": "大湖鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.42518,
+    "lon": 120.858
+  },
+  {
+    "county": "苗栗縣",
+    "township": "公館鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.50757,
+    "lon": 120.82031
+  },
+  {
+    "county": "苗栗縣",
+    "township": "銅鑼鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.48875,
+    "lon": 120.77967
+  },
+  {
+    "county": "苗栗縣",
+    "township": "南庄鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.59886,
+    "lon": 120.99218
+  },
+  {
+    "county": "苗栗縣",
+    "township": "頭屋鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.57952,
+    "lon": 120.84291
+  },
+  {
+    "county": "苗栗縣",
+    "township": "三義鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.41462,
+    "lon": 120.76201
+  },
+  {
+    "county": "苗栗縣",
+    "township": "西湖鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.55838,
+    "lon": 120.74917
+  },
+  {
+    "county": "苗栗縣",
+    "township": "造橋鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.64018,
+    "lon": 120.85727
+  },
+  {
+    "county": "苗栗縣",
+    "township": "三灣鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.65491,
+    "lon": 120.94863
+  },
+  {
+    "county": "苗栗縣",
+    "township": "獅潭鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.54132,
+    "lon": 120.9119
+  },
+  {
+    "county": "苗栗縣",
+    "township": "泰安鄉",
+    "air_quality_area": "竹苗",
+    "lat": 24.44897,
+    "lon": 120.89978
+  },
+  {
+    "county": "彰化縣",
+    "township": "彰化市",
+    "air_quality_area": "中部",
+    "lat": 24.08257,
+    "lon": 120.53406
+  },
+  {
+    "county": "彰化縣",
+    "township": "鹿港鎮",
+    "air_quality_area": "中部",
+    "lat": 24.05896,
+    "lon": 120.4269
+  },
+  {
+    "county": "彰化縣",
+    "township": "和美鎮",
+    "air_quality_area": "中部",
+    "lat": 24.11023,
+    "lon": 120.48608
+  },
+  {
+    "county": "彰化縣",
+    "township": "線西鄉",
+    "air_quality_area": "中部",
+    "lat": 24.13232,
+    "lon": 120.46258
+  },
+  {
+    "county": "彰化縣",
+    "township": "伸港鄉",
+    "air_quality_area": "中部",
+    "lat": 24.16157,
+    "lon": 120.47804
+  },
+  {
+    "county": "彰化縣",
+    "township": "福興鄉",
+    "air_quality_area": "中部",
+    "lat": 24.04972,
+    "lon": 120.43572
+  },
+  {
+    "county": "彰化縣",
+    "township": "秀水鄉",
+    "air_quality_area": "中部",
+    "lat": 24.03702,
+    "lon": 120.49471
+  },
+  {
+    "county": "彰化縣",
+    "township": "花壇鄉",
+    "air_quality_area": "中部",
+    "lat": 24.03136,
+    "lon": 120.53011
+  },
+  {
+    "county": "彰化縣",
+    "township": "芬園鄉",
+    "air_quality_area": "中部",
+    "lat": 24.01538,
+    "lon": 120.62081
+  },
+  {
+    "county": "彰化縣",
+    "township": "員林市",
+    "air_quality_area": "中部",
+    "lat": 23.96081,
+    "lon": 120.56622
+  },
+  {
+    "county": "彰化縣",
+    "township": "溪湖鎮",
+    "air_quality_area": "中部",
+    "lat": 23.9679,
+    "lon": 120.47541
+  },
+  {
+    "county": "彰化縣",
+    "township": "田中鎮",
+    "air_quality_area": "中部",
+    "lat": 23.86324,
+    "lon": 120.57281
+  },
+  {
+    "county": "彰化縣",
+    "township": "大村鄉",
+    "air_quality_area": "中部",
+    "lat": 23.99517,
+    "lon": 120.53911
+  },
+  {
+    "county": "彰化縣",
+    "township": "埔鹽鄉",
+    "air_quality_area": "中部",
+    "lat": 24.00204,
+    "lon": 120.45543
+  },
+  {
+    "county": "彰化縣",
+    "township": "埔心鄉",
+    "air_quality_area": "中部",
+    "lat": 23.95474,
+    "lon": 120.53539
+  },
+  {
+    "county": "彰化縣",
+    "township": "永靖鄉",
+    "air_quality_area": "中部",
+    "lat": 23.92642,
+    "lon": 120.53959
+  },
+  {
+    "county": "彰化縣",
+    "township": "社頭鄉",
+    "air_quality_area": "中部",
+    "lat": 23.89848,
+    "lon": 120.57771
+  },
+  {
+    "county": "彰化縣",
+    "township": "二水鄉",
+    "air_quality_area": "中部",
+    "lat": 23.80836,
+    "lon": 120.61078
+  },
+  {
+    "county": "彰化縣",
+    "township": "北斗鎮",
+    "air_quality_area": "中部",
+    "lat": 23.8633,
+    "lon": 120.51369
+  },
+  {
+    "county": "彰化縣",
+    "township": "二林鎮",
+    "air_quality_area": "中部",
+    "lat": 23.90147,
+    "lon": 120.36623
+  },
+  {
+    "county": "彰化縣",
+    "township": "田尾鄉",
+    "air_quality_area": "中部",
+    "lat": 23.89395,
+    "lon": 120.5178
+  },
+  {
+    "county": "彰化縣",
+    "township": "埤頭鄉",
+    "air_quality_area": "中部",
+    "lat": 23.8933,
+    "lon": 120.45404
+  },
+  {
+    "county": "彰化縣",
+    "township": "芳苑鄉",
+    "air_quality_area": "中部",
+    "lat": 23.92606,
+    "lon": 120.3122
+  },
+  {
+    "county": "彰化縣",
+    "township": "大城鄉",
+    "air_quality_area": "中部",
+    "lat": 23.85403,
+    "lon": 120.31281
+  },
+  {
+    "county": "彰化縣",
+    "township": "竹塘鄉",
+    "air_quality_area": "中部",
+    "lat": 23.8622,
+    "lon": 120.41972
+  },
+  {
+    "county": "彰化縣",
+    "township": "溪州鄉",
+    "air_quality_area": "中部",
+    "lat": 23.85345,
+    "lon": 120.49094
+  },
+  {
+    "county": "南投縣",
+    "township": "南投市",
+    "air_quality_area": "中部",
+    "lat": 23.9133,
+    "lon": 120.67924
+  },
+  {
+    "county": "南投縣",
+    "township": "埔里鎮",
+    "air_quality_area": "中部",
+    "lat": 23.96831,
+    "lon": 120.96106
+  },
+  {
+    "county": "南投縣",
+    "township": "草屯鎮",
+    "air_quality_area": "中部",
+    "lat": 23.97555,
+    "lon": 120.67212
+  },
+  {
+    "county": "南投縣",
+    "township": "竹山鎮",
+    "air_quality_area": "中部",
+    "lat": 23.75942,
+    "lon": 120.66329
+  },
+  {
+    "county": "南投縣",
+    "township": "集集鎮",
+    "air_quality_area": "中部",
+    "lat": 23.83019,
+    "lon": 120.7784
+  },
+  {
+    "county": "南投縣",
+    "township": "名間鄉",
+    "air_quality_area": "中部",
+    "lat": 23.84007,
+    "lon": 120.69493
+  },
+  {
+    "county": "南投縣",
+    "township": "鹿谷鄉",
+    "air_quality_area": "中部",
+    "lat": 23.74735,
+    "lon": 120.74544
+  },
+  {
+    "county": "南投縣",
+    "township": "中寮鄉",
+    "air_quality_area": "中部",
+    "lat": 23.88074,
+    "lon": 120.75803
+  },
+  {
+    "county": "南投縣",
+    "township": "魚池鄉",
+    "air_quality_area": "中部",
+    "lat": 23.89753,
+    "lon": 120.9275
+  },
+  {
+    "county": "南投縣",
+    "township": "國姓鄉",
+    "air_quality_area": "中部",
+    "lat": 24.04186,
+    "lon": 120.84927
+  },
+  {
+    "county": "南投縣",
+    "township": "水里鄉",
+    "air_quality_area": "中部",
+    "lat": 23.81307,
+    "lon": 120.84777
+  },
+  {
+    "county": "南投縣",
+    "township": "信義鄉",
+    "air_quality_area": "中部",
+    "lat": 23.69859,
+    "lon": 120.84643
+  },
+  {
+    "county": "南投縣",
+    "township": "仁愛鄉",
+    "air_quality_area": "中部",
+    "lat": 24.02323,
+    "lon": 121.12415
+  },
+  {
+    "county": "雲林縣",
+    "township": "斗六市",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.69883,
+    "lon": 120.51887
+  },
+  {
+    "county": "雲林縣",
+    "township": "斗南鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.68173,
+    "lon": 120.46952
+  },
+  {
+    "county": "雲林縣",
+    "township": "虎尾鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.71,
+    "lon": 120.43717
+  },
+  {
+    "county": "雲林縣",
+    "township": "西螺鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.7995,
+    "lon": 120.4575
+  },
+  {
+    "county": "雲林縣",
+    "township": "土庫鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.6796,
+    "lon": 120.38432
+  },
+  {
+    "county": "雲林縣",
+    "township": "北港鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.57775,
+    "lon": 120.29427
+  },
+  {
+    "county": "雲林縣",
+    "township": "古坑鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.64455,
+    "lon": 120.55389
+  },
+  {
+    "county": "雲林縣",
+    "township": "大埤鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.64754,
+    "lon": 120.42323
+  },
+  {
+    "county": "雲林縣",
+    "township": "莿桐鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.76279,
+    "lon": 120.49433
+  },
+  {
+    "county": "雲林縣",
+    "township": "林內鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.75792,
+    "lon": 120.60475
+  },
+  {
+    "county": "雲林縣",
+    "township": "二崙鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.77288,
+    "lon": 120.4047
+  },
+  {
+    "county": "雲林縣",
+    "township": "崙背鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.76418,
+    "lon": 120.35099
+  },
+  {
+    "county": "雲林縣",
+    "township": "麥寮鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.75557,
+    "lon": 120.2435
+  },
+  {
+    "county": "雲林縣",
+    "township": "東勢鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.67678,
+    "lon": 120.24448
+  },
+  {
+    "county": "雲林縣",
+    "township": "褒忠鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.69285,
+    "lon": 120.29525
+  },
+  {
+    "county": "雲林縣",
+    "township": "臺西鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.70215,
+    "lon": 120.1887
+  },
+  {
+    "county": "雲林縣",
+    "township": "元長鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.65143,
+    "lon": 120.30702
+  },
+  {
+    "county": "雲林縣",
+    "township": "四湖鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.6399,
+    "lon": 120.21631
+  },
+  {
+    "county": "雲林縣",
+    "township": "口湖鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.58424,
+    "lon": 120.17733
+  },
+  {
+    "county": "雲林縣",
+    "township": "水林鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.57457,
+    "lon": 120.23799
+  },
+  {
+    "county": "嘉義縣",
+    "township": "太保市",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.46023,
+    "lon": 120.32399
+  },
+  {
+    "county": "嘉義縣",
+    "township": "朴子市",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.45989,
+    "lon": 120.23784
+  },
+  {
+    "county": "嘉義縣",
+    "township": "布袋鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.37978,
+    "lon": 120.15884
+  },
+  {
+    "county": "嘉義縣",
+    "township": "大林鎮",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.60568,
+    "lon": 120.46305
+  },
+  {
+    "county": "嘉義縣",
+    "township": "民雄鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.5532,
+    "lon": 120.42039
+  },
+  {
+    "county": "嘉義縣",
+    "township": "溪口鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.60431,
+    "lon": 120.38419
+  },
+  {
+    "county": "嘉義縣",
+    "township": "新港鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.55382,
+    "lon": 120.33934
+  },
+  {
+    "county": "嘉義縣",
+    "township": "六腳鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.49492,
+    "lon": 120.28364
+  },
+  {
+    "county": "嘉義縣",
+    "township": "東石鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.46055,
+    "lon": 120.14557
+  },
+  {
+    "county": "嘉義縣",
+    "township": "義竹鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.33797,
+    "lon": 120.23518
+  },
+  {
+    "county": "嘉義縣",
+    "township": "鹿草鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.41312,
+    "lon": 120.30013
+  },
+  {
+    "county": "嘉義縣",
+    "township": "水上鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.4302,
+    "lon": 120.39007
+  },
+  {
+    "county": "嘉義縣",
+    "township": "中埔鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.42678,
+    "lon": 120.51483
+  },
+  {
+    "county": "嘉義縣",
+    "township": "竹崎鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.52475,
+    "lon": 120.54327
+  },
+  {
+    "county": "嘉義縣",
+    "township": "梅山鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.58666,
+    "lon": 120.54761
+  },
+  {
+    "county": "嘉義縣",
+    "township": "番路鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.46626,
+    "lon": 120.54595
+  },
+  {
+    "county": "嘉義縣",
+    "township": "大埔鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.2966,
+    "lon": 120.58565
+  },
+  {
+    "county": "嘉義縣",
+    "township": "阿里山鄉",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.47319,
+    "lon": 120.70533
+  },
+  {
+    "county": "屏東縣",
+    "township": "屏東市",
+    "air_quality_area": "高屏",
+    "lat": 22.66424,
+    "lon": 120.48339
+  },
+  {
+    "county": "屏東縣",
+    "township": "潮州鎮",
+    "air_quality_area": "高屏",
+    "lat": 22.55163,
+    "lon": 120.53489
+  },
+  {
+    "county": "屏東縣",
+    "township": "東港鎮",
+    "air_quality_area": "高屏",
+    "lat": 22.46843,
+    "lon": 120.44622
+  },
+  {
+    "county": "屏東縣",
+    "township": "恆春鎮",
+    "air_quality_area": "高屏",
+    "lat": 22.00562,
+    "lon": 120.73927
+  },
+  {
+    "county": "屏東縣",
+    "township": "萬丹鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.59126,
+    "lon": 120.47705
+  },
+  {
+    "county": "屏東縣",
+    "township": "長治鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.67825,
+    "lon": 120.51915
+  },
+  {
+    "county": "屏東縣",
+    "township": "麟洛鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.65234,
+    "lon": 120.51904
+  },
+  {
+    "county": "屏東縣",
+    "township": "九如鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.74203,
+    "lon": 120.48234
+  },
+  {
+    "county": "屏東縣",
+    "township": "里港鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.78092,
+    "lon": 120.48641
+  },
+  {
+    "county": "屏東縣",
+    "township": "鹽埔鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.75619,
+    "lon": 120.56463
+  },
+  {
+    "county": "屏東縣",
+    "township": "高樹鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.82831,
+    "lon": 120.59225
+  },
+  {
+    "county": "屏東縣",
+    "township": "萬巒鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.57448,
+    "lon": 120.55972
+  },
+  {
+    "county": "屏東縣",
+    "township": "內埔鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.61382,
+    "lon": 120.55867
+  },
+  {
+    "county": "屏東縣",
+    "township": "竹田鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.58646,
+    "lon": 120.53598
+  },
+  {
+    "county": "屏東縣",
+    "township": "新埤鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.47198,
+    "lon": 120.54184
+  },
+  {
+    "county": "屏東縣",
+    "township": "枋寮鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.36726,
+    "lon": 120.58544
+  },
+  {
+    "county": "屏東縣",
+    "township": "新園鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.54561,
+    "lon": 120.45349
+  },
+  {
+    "county": "屏東縣",
+    "township": "崁頂鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.51648,
+    "lon": 120.50605
+  },
+  {
+    "county": "屏東縣",
+    "township": "林邊鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.43671,
+    "lon": 120.50626
+  },
+  {
+    "county": "屏東縣",
+    "township": "南州鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.49219,
+    "lon": 120.50173
+  },
+  {
+    "county": "屏東縣",
+    "township": "佳冬鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.42099,
+    "lon": 120.54439
+  },
+  {
+    "county": "屏東縣",
+    "township": "琉球鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.35478,
+    "lon": 120.37425
+  },
+  {
+    "county": "屏東縣",
+    "township": "車城鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.0755,
+    "lon": 120.70622
+  },
+  {
+    "county": "屏東縣",
+    "township": "滿州鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.02258,
+    "lon": 120.8306
+  },
+  {
+    "county": "屏東縣",
+    "township": "枋山鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.26576,
+    "lon": 120.64442
+  },
+  {
+    "county": "屏東縣",
+    "township": "三地門鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.7294,
+    "lon": 120.67821
+  },
+  {
+    "county": "屏東縣",
+    "township": "霧臺鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.75078,
+    "lon": 120.671
+  },
+  {
+    "county": "屏東縣",
+    "township": "瑪家鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.71029,
+    "lon": 120.6413
+  },
+  {
+    "county": "屏東縣",
+    "township": "泰武鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.59363,
+    "lon": 120.62379
+  },
+  {
+    "county": "屏東縣",
+    "township": "來義鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.52787,
+    "lon": 120.62349
+  },
+  {
+    "county": "屏東縣",
+    "township": "春日鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.37274,
+    "lon": 120.62103
+  },
+  {
+    "county": "屏東縣",
+    "township": "獅子鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.20353,
+    "lon": 120.6974
+  },
+  {
+    "county": "屏東縣",
+    "township": "牡丹鄉",
+    "air_quality_area": "高屏",
+    "lat": 22.12809,
+    "lon": 120.7662
+  },
+  {
+    "county": "臺東縣",
+    "township": "臺東市",
+    "air_quality_area": "花東",
+    "lat": 22.75649,
+    "lon": 121.13867
+  },
+  {
+    "county": "臺東縣",
+    "township": "成功鎮",
+    "air_quality_area": "花東",
+    "lat": 23.10202,
+    "lon": 121.37161
+  },
+  {
+    "county": "臺東縣",
+    "township": "關山鎮",
+    "air_quality_area": "花東",
+    "lat": 23.04922,
+    "lon": 121.15501
+  },
+  {
+    "county": "臺東縣",
+    "township": "卑南鄉",
+    "air_quality_area": "花東",
+    "lat": 22.78434,
+    "lon": 121.07895
+  },
+  {
+    "county": "臺東縣",
+    "township": "鹿野鄉",
+    "air_quality_area": "花東",
+    "lat": 22.94155,
+    "lon": 121.14361
+  },
+  {
+    "county": "臺東縣",
+    "township": "池上鄉",
+    "air_quality_area": "花東",
+    "lat": 23.12402,
+    "lon": 121.20696
+  },
+  {
+    "county": "臺東縣",
+    "township": "東河鄉",
+    "air_quality_area": "花東",
+    "lat": 22.97053,
+    "lon": 121.29465
+  },
+  {
+    "county": "臺東縣",
+    "township": "長濱鄉",
+    "air_quality_area": "花東",
+    "lat": 23.31679,
+    "lon": 121.44332
+  },
+  {
+    "county": "臺東縣",
+    "township": "太麻里鄉",
+    "air_quality_area": "花東",
+    "lat": 22.61729,
+    "lon": 120.99956
+  },
+  {
+    "county": "臺東縣",
+    "township": "大武鄉",
+    "air_quality_area": "花東",
+    "lat": 22.34228,
+    "lon": 120.88204
+  },
+  {
+    "county": "臺東縣",
+    "township": "綠島鄉",
+    "air_quality_area": "花東",
+    "lat": 22.67072,
+    "lon": 121.46048
+  },
+  {
+    "county": "臺東縣",
+    "township": "海端鄉",
+    "air_quality_area": "花東",
+    "lat": 23.10379,
+    "lon": 121.16858
+  },
+  {
+    "county": "臺東縣",
+    "township": "延平鄉",
+    "air_quality_area": "花東",
+    "lat": 22.90412,
+    "lon": 121.07765
+  },
+  {
+    "county": "臺東縣",
+    "township": "金峰鄉",
+    "air_quality_area": "花東",
+    "lat": 22.59648,
+    "lon": 120.95278
+  },
+  {
+    "county": "臺東縣",
+    "township": "達仁鄉",
+    "air_quality_area": "花東",
+    "lat": 22.29859,
+    "lon": 120.87492
+  },
+  {
+    "county": "臺東縣",
+    "township": "蘭嶼鄉",
+    "air_quality_area": "花東",
+    "lat": 22.02472,
+    "lon": 121.55778
+  },
+  {
+    "county": "花蓮縣",
+    "township": "花蓮市",
+    "air_quality_area": "花東",
+    "lat": 23.9839,
+    "lon": 121.59864
+  },
+  {
+    "county": "花蓮縣",
+    "township": "鳳林鎮",
+    "air_quality_area": "花東",
+    "lat": 23.74648,
+    "lon": 121.4437
+  },
+  {
+    "county": "花蓮縣",
+    "township": "玉里鎮",
+    "air_quality_area": "花東",
+    "lat": 23.33734,
+    "lon": 121.30721
+  },
+  {
+    "county": "花蓮縣",
+    "township": "新城鄉",
+    "air_quality_area": "花東",
+    "lat": 24.04126,
+    "lon": 121.59623
+  },
+  {
+    "county": "花蓮縣",
+    "township": "吉安鄉",
+    "air_quality_area": "花東",
+    "lat": 23.97477,
+    "lon": 121.55554
+  },
+  {
+    "county": "花蓮縣",
+    "township": "壽豐鄉",
+    "air_quality_area": "花東",
+    "lat": 23.87201,
+    "lon": 121.50074
+  },
+  {
+    "county": "花蓮縣",
+    "township": "光復鄉",
+    "air_quality_area": "花東",
+    "lat": 23.67112,
+    "lon": 121.41512
+  },
+  {
+    "county": "花蓮縣",
+    "township": "豐濱鄉",
+    "air_quality_area": "花東",
+    "lat": 23.60309,
+    "lon": 121.51301
+  },
+  {
+    "county": "花蓮縣",
+    "township": "瑞穗鄉",
+    "air_quality_area": "花東",
+    "lat": 23.49847,
+    "lon": 121.36787
+  },
+  {
+    "county": "花蓮縣",
+    "township": "富里鄉",
+    "air_quality_area": "花東",
+    "lat": 23.18122,
+    "lon": 121.24213
+  },
+  {
+    "county": "花蓮縣",
+    "township": "秀林鄉",
+    "air_quality_area": "花東",
+    "lat": 24.12056,
+    "lon": 121.61674
+  },
+  {
+    "county": "花蓮縣",
+    "township": "萬榮鄉",
+    "air_quality_area": "花東",
+    "lat": 23.71658,
+    "lon": 121.4028
+  },
+  {
+    "county": "花蓮縣",
+    "township": "卓溪鄉",
+    "air_quality_area": "花東",
+    "lat": 23.34827,
+    "lon": 121.29535
+  },
+  {
+    "county": "澎湖縣",
+    "township": "馬公市",
+    "air_quality_area": "澎湖",
+    "lat": 23.56755,
+    "lon": 119.57067
+  },
+  {
+    "county": "澎湖縣",
+    "township": "湖西鄉",
+    "air_quality_area": "澎湖",
+    "lat": 23.58536,
+    "lon": 119.64458
+  },
+  {
+    "county": "澎湖縣",
+    "township": "白沙鄉",
+    "air_quality_area": "澎湖",
+    "lat": 23.66824,
+    "lon": 119.5905
+  },
+  {
+    "county": "澎湖縣",
+    "township": "西嶼鄉",
+    "air_quality_area": "澎湖",
+    "lat": 23.60269,
+    "lon": 119.49879
+  },
+  {
+    "county": "澎湖縣",
+    "township": "望安鄉",
+    "air_quality_area": "澎湖",
+    "lat": 23.35912,
+    "lon": 119.49236
+  },
+  {
+    "county": "澎湖縣",
+    "township": "七美鄉",
+    "air_quality_area": "澎湖",
+    "lat": 23.20843,
+    "lon": 119.41653
+  },
+  {
+    "county": "基隆市",
+    "township": "中正區",
+    "air_quality_area": "北部",
+    "lat": 25.15319,
+    "lon": 121.75935
+  },
+  {
+    "county": "基隆市",
+    "township": "七堵區",
+    "air_quality_area": "北部",
+    "lat": 25.09764,
+    "lon": 121.70503
+  },
+  {
+    "county": "基隆市",
+    "township": "暖暖區",
+    "air_quality_area": "北部",
+    "lat": 25.10191,
+    "lon": 121.72765
+  },
+  {
+    "county": "基隆市",
+    "township": "仁愛區",
+    "air_quality_area": "北部",
+    "lat": 25.12944,
+    "lon": 121.73259
+  },
+  {
+    "county": "基隆市",
+    "township": "中山區",
+    "air_quality_area": "北部",
+    "lat": 25.15474,
+    "lon": 121.72146
+  },
+  {
+    "county": "基隆市",
+    "township": "安樂區",
+    "air_quality_area": "北部",
+    "lat": 25.12282,
+    "lon": 121.71504
+  },
+  {
+    "county": "基隆市",
+    "township": "信義區",
+    "air_quality_area": "北部",
+    "lat": 25.13132,
+    "lon": 121.7431
+  },
+  {
+    "county": "新竹市",
+    "township": "東區",
+    "air_quality_area": "竹苗",
+    "lat": 24.807,
+    "lon": 120.9653
+  },
+  {
+    "county": "新竹市",
+    "township": "北區",
+    "air_quality_area": "竹苗",
+    "lat": 24.81811,
+    "lon": 120.96211
+  },
+  {
+    "county": "新竹市",
+    "township": "香山區",
+    "air_quality_area": "竹苗",
+    "lat": 24.79879,
+    "lon": 120.93377
+  },
+  {
+    "county": "嘉義市",
+    "township": "東區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.48038,
+    "lon": 120.44536
+  },
+  {
+    "county": "嘉義市",
+    "township": "西區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.46627,
+    "lon": 120.42728
+  },
+  {
+    "county": "臺北市",
+    "township": "松山區",
+    "air_quality_area": "北部",
+    "lat": 25.05161,
+    "lon": 121.56898
+  },
+  {
+    "county": "臺北市",
+    "township": "信義區",
+    "air_quality_area": "北部",
+    "lat": 25.03509,
+    "lon": 121.55874
+  },
+  {
+    "county": "臺北市",
+    "township": "大安區",
+    "air_quality_area": "北部",
+    "lat": 25.02825,
+    "lon": 121.5264
+  },
+  {
+    "county": "臺北市",
+    "township": "中山區",
+    "air_quality_area": "北部",
+    "lat": 25.06626,
+    "lon": 121.52535
+  },
+  {
+    "county": "臺北市",
+    "township": "中正區",
+    "air_quality_area": "北部",
+    "lat": 25.04606,
+    "lon": 121.51656
+  },
+  {
+    "county": "臺北市",
+    "township": "大同區",
+    "air_quality_area": "北部",
+    "lat": 25.06802,
+    "lon": 121.50723
+  },
+  {
+    "county": "臺北市",
+    "township": "萬華區",
+    "air_quality_area": "北部",
+    "lat": 25.03672,
+    "lon": 121.49162
+  },
+  {
+    "county": "臺北市",
+    "township": "文山區",
+    "air_quality_area": "北部",
+    "lat": 24.99136,
+    "lon": 121.56176
+  },
+  {
+    "county": "臺北市",
+    "township": "南港區",
+    "air_quality_area": "北部",
+    "lat": 25.05632,
+    "lon": 121.59849
+  },
+  {
+    "county": "臺北市",
+    "township": "內湖區",
+    "air_quality_area": "北部",
+    "lat": 25.07118,
+    "lon": 121.58069
+  },
+  {
+    "county": "臺北市",
+    "township": "士林區",
+    "air_quality_area": "北部",
+    "lat": 25.09461,
+    "lon": 121.51146
+  },
+  {
+    "county": "臺北市",
+    "township": "北投區",
+    "air_quality_area": "北部",
+    "lat": 25.13413,
+    "lon": 121.4946
+  },
+  {
+    "county": "高雄市",
+    "township": "鹽埕區",
+    "air_quality_area": "高屏",
+    "lat": 22.6265,
+    "lon": 120.27871
+  },
+  {
+    "county": "高雄市",
+    "township": "鼓山區",
+    "air_quality_area": "高屏",
+    "lat": 22.63858,
+    "lon": 120.27302
+  },
+  {
+    "county": "高雄市",
+    "township": "左營區",
+    "air_quality_area": "高屏",
+    "lat": 22.69159,
+    "lon": 120.28704
+  },
+  {
+    "county": "高雄市",
+    "township": "楠梓區",
+    "air_quality_area": "高屏",
+    "lat": 22.73025,
+    "lon": 120.31827
+  },
+  {
+    "county": "高雄市",
+    "township": "三民區",
+    "air_quality_area": "高屏",
+    "lat": 22.64937,
+    "lon": 120.29174
+  },
+  {
+    "county": "高雄市",
+    "township": "新興區",
+    "air_quality_area": "高屏",
+    "lat": 22.63276,
+    "lon": 120.30195
+  },
+  {
+    "county": "高雄市",
+    "township": "前金區",
+    "air_quality_area": "高屏",
+    "lat": 22.62918,
+    "lon": 120.28615
+  },
+  {
+    "county": "高雄市",
+    "township": "苓雅區",
+    "air_quality_area": "高屏",
+    "lat": 22.62351,
+    "lon": 120.30409
+  },
+  {
+    "county": "高雄市",
+    "township": "前鎮區",
+    "air_quality_area": "高屏",
+    "lat": 22.58833,
+    "lon": 120.31024
+  },
+  {
+    "county": "高雄市",
+    "township": "旗津區",
+    "air_quality_area": "高屏",
+    "lat": 22.61267,
+    "lon": 120.25986
+  },
+  {
+    "county": "高雄市",
+    "township": "小港區",
+    "air_quality_area": "高屏",
+    "lat": 22.56716,
+    "lon": 120.33014
+  },
+  {
+    "county": "高雄市",
+    "township": "鳳山區",
+    "air_quality_area": "高屏",
+    "lat": 22.62895,
+    "lon": 120.35433
+  },
+  {
+    "county": "高雄市",
+    "township": "林園區",
+    "air_quality_area": "高屏",
+    "lat": 22.50974,
+    "lon": 120.38671
+  },
+  {
+    "county": "高雄市",
+    "township": "大寮區",
+    "air_quality_area": "高屏",
+    "lat": 22.60713,
+    "lon": 120.38743
+  },
+  {
+    "county": "高雄市",
+    "township": "大樹區",
+    "air_quality_area": "高屏",
+    "lat": 22.69514,
+    "lon": 120.425
+  },
+  {
+    "county": "高雄市",
+    "township": "大社區",
+    "air_quality_area": "高屏",
+    "lat": 22.73183,
+    "lon": 120.33856
+  },
+  {
+    "county": "高雄市",
+    "township": "仁武區",
+    "air_quality_area": "高屏",
+    "lat": 22.70305,
+    "lon": 120.33958
+  },
+  {
+    "county": "高雄市",
+    "township": "鳥松區",
+    "air_quality_area": "高屏",
+    "lat": 22.66158,
+    "lon": 120.35627
+  },
+  {
+    "county": "高雄市",
+    "township": "岡山區",
+    "air_quality_area": "高屏",
+    "lat": 22.7991,
+    "lon": 120.28693
+  },
+  {
+    "county": "高雄市",
+    "township": "橋頭區",
+    "air_quality_area": "高屏",
+    "lat": 22.75932,
+    "lon": 120.29769
+  },
+  {
+    "county": "高雄市",
+    "township": "燕巢區",
+    "air_quality_area": "高屏",
+    "lat": 22.79511,
+    "lon": 120.35401
+  },
+  {
+    "county": "高雄市",
+    "township": "田寮區",
+    "air_quality_area": "高屏",
+    "lat": 22.87159,
+    "lon": 120.35133
+  },
+  {
+    "county": "高雄市",
+    "township": "阿蓮區",
+    "air_quality_area": "高屏",
+    "lat": 22.88489,
+    "lon": 120.31923
+  },
+  {
+    "county": "高雄市",
+    "township": "路竹區",
+    "air_quality_area": "高屏",
+    "lat": 22.85639,
+    "lon": 120.25118
+  },
+  {
+    "county": "高雄市",
+    "township": "湖內區",
+    "air_quality_area": "高屏",
+    "lat": 22.91013,
+    "lon": 120.20365
+  },
+  {
+    "county": "高雄市",
+    "township": "茄萣區",
+    "air_quality_area": "高屏",
+    "lat": 22.90852,
+    "lon": 120.17443
+  },
+  {
+    "county": "高雄市",
+    "township": "永安區",
+    "air_quality_area": "高屏",
+    "lat": 22.82002,
+    "lon": 120.21619
+  },
+  {
+    "county": "高雄市",
+    "township": "彌陀區",
+    "air_quality_area": "高屏",
+    "lat": 22.78321,
+    "lon": 120.24256
+  },
+  {
+    "county": "高雄市",
+    "township": "梓官區",
+    "air_quality_area": "高屏",
+    "lat": 22.76245,
+    "lon": 120.25921
+  },
+  {
+    "county": "高雄市",
+    "township": "旗山區",
+    "air_quality_area": "高屏",
+    "lat": 22.89039,
+    "lon": 120.4754
+  },
+  {
+    "county": "高雄市",
+    "township": "美濃區",
+    "air_quality_area": "高屏",
+    "lat": 22.89652,
+    "lon": 120.53378
+  },
+  {
+    "county": "高雄市",
+    "township": "六龜區",
+    "air_quality_area": "高屏",
+    "lat": 23.00018,
+    "lon": 120.62464
+  },
+  {
+    "county": "高雄市",
+    "township": "甲仙區",
+    "air_quality_area": "高屏",
+    "lat": 23.08582,
+    "lon": 120.57981
+  },
+  {
+    "county": "高雄市",
+    "township": "杉林區",
+    "air_quality_area": "高屏",
+    "lat": 22.97353,
+    "lon": 120.53193
+  },
+  {
+    "county": "高雄市",
+    "township": "內門區",
+    "air_quality_area": "高屏",
+    "lat": 22.94459,
+    "lon": 120.45455
+  },
+  {
+    "county": "高雄市",
+    "township": "茂林區",
+    "air_quality_area": "高屏",
+    "lat": 22.88808,
+    "lon": 120.65562
+  },
+  {
+    "county": "高雄市",
+    "township": "桃源區",
+    "air_quality_area": "高屏",
+    "lat": 23.16102,
+    "lon": 120.75606
+  },
+  {
+    "county": "高雄市",
+    "township": "那瑪夏區",
+    "air_quality_area": "高屏",
+    "lat": 23.24003,
+    "lon": 120.6887
+  },
+  {
+    "county": "新北市",
+    "township": "板橋區",
+    "air_quality_area": "北部",
+    "lat": 25.01154,
+    "lon": 121.45089
+  },
+  {
+    "county": "新北市",
+    "township": "三重區",
+    "air_quality_area": "北部",
+    "lat": 25.06273,
+    "lon": 121.4801
+  },
+  {
+    "county": "新北市",
+    "township": "中和區",
+    "air_quality_area": "北部",
+    "lat": 25.00044,
+    "lon": 121.49279
+  },
+  {
+    "county": "新北市",
+    "township": "永和區",
+    "air_quality_area": "北部",
+    "lat": 25.01093,
+    "lon": 121.51198
+  },
+  {
+    "county": "新北市",
+    "township": "新莊區",
+    "air_quality_area": "北部",
+    "lat": 25.03765,
+    "lon": 121.44233
+  },
+  {
+    "county": "新北市",
+    "township": "新店區",
+    "air_quality_area": "北部",
+    "lat": 24.96916,
+    "lon": 121.5334
+  },
+  {
+    "county": "新北市",
+    "township": "樹林區",
+    "air_quality_area": "北部",
+    "lat": 24.99175,
+    "lon": 121.41659
+  },
+  {
+    "county": "新北市",
+    "township": "鶯歌區",
+    "air_quality_area": "北部",
+    "lat": 24.95783,
+    "lon": 121.34615
+  },
+  {
+    "county": "新北市",
+    "township": "三峽區",
+    "air_quality_area": "北部",
+    "lat": 24.93606,
+    "lon": 121.36084
+  },
+  {
+    "county": "新北市",
+    "township": "淡水區",
+    "air_quality_area": "北部",
+    "lat": 25.18887,
+    "lon": 121.43572
+  },
+  {
+    "county": "新北市",
+    "township": "汐止區",
+    "air_quality_area": "北部",
+    "lat": 25.0656,
+    "lon": 121.65074
+  },
+  {
+    "county": "新北市",
+    "township": "瑞芳區",
+    "air_quality_area": "北部",
+    "lat": 25.11068,
+    "lon": 121.80175
+  },
+  {
+    "county": "新北市",
+    "township": "土城區",
+    "air_quality_area": "北部",
+    "lat": 24.97417,
+    "lon": 121.43471
+  },
+  {
+    "county": "新北市",
+    "township": "蘆洲區",
+    "air_quality_area": "北部",
+    "lat": 25.08666,
+    "lon": 121.46566
+  },
+  {
+    "county": "新北市",
+    "township": "五股區",
+    "air_quality_area": "北部",
+    "lat": 25.08497,
+    "lon": 121.42969
+  },
+  {
+    "county": "新北市",
+    "township": "泰山區",
+    "air_quality_area": "北部",
+    "lat": 25.06112,
+    "lon": 121.42329
+  },
+  {
+    "county": "新北市",
+    "township": "林口區",
+    "air_quality_area": "北部",
+    "lat": 25.07871,
+    "lon": 121.38057
+  },
+  {
+    "county": "新北市",
+    "township": "深坑區",
+    "air_quality_area": "北部",
+    "lat": 25.00423,
+    "lon": 121.60765
+  },
+  {
+    "county": "新北市",
+    "township": "石碇區",
+    "air_quality_area": "北部",
+    "lat": 24.9933,
+    "lon": 121.6497
+  },
+  {
+    "county": "新北市",
+    "township": "坪林區",
+    "air_quality_area": "北部",
+    "lat": 24.93792,
+    "lon": 121.70358
+  },
+  {
+    "county": "新北市",
+    "township": "三芝區",
+    "air_quality_area": "北部",
+    "lat": 25.25957,
+    "lon": 121.49265
+  },
+  {
+    "county": "新北市",
+    "township": "石門區",
+    "air_quality_area": "北部",
+    "lat": 25.29305,
+    "lon": 121.55941
+  },
+  {
+    "county": "新北市",
+    "township": "八里區",
+    "air_quality_area": "北部",
+    "lat": 25.15117,
+    "lon": 121.39324
+  },
+  {
+    "county": "新北市",
+    "township": "平溪區",
+    "air_quality_area": "北部",
+    "lat": 25.0284,
+    "lon": 121.72997
+  },
+  {
+    "county": "新北市",
+    "township": "雙溪區",
+    "air_quality_area": "北部",
+    "lat": 25.03558,
+    "lon": 121.85755
+  },
+  {
+    "county": "新北市",
+    "township": "貢寮區",
+    "air_quality_area": "北部",
+    "lat": 25.02364,
+    "lon": 121.90207
+  },
+  {
+    "county": "新北市",
+    "township": "金山區",
+    "air_quality_area": "北部",
+    "lat": 25.22416,
+    "lon": 121.62834
+  },
+  {
+    "county": "新北市",
+    "township": "萬里區",
+    "air_quality_area": "北部",
+    "lat": 25.17982,
+    "lon": 121.68136
+  },
+  {
+    "county": "新北市",
+    "township": "烏來區",
+    "air_quality_area": "北部",
+    "lat": 24.87369,
+    "lon": 121.53996
+  },
+  {
+    "county": "臺中市",
+    "township": "中區",
+    "air_quality_area": "中部",
+    "lat": 24.1457,
+    "lon": 120.67124
+  },
+  {
+    "county": "臺中市",
+    "township": "東區",
+    "air_quality_area": "中部",
+    "lat": 24.13843,
+    "lon": 120.6955
+  },
+  {
+    "county": "臺中市",
+    "township": "南區",
+    "air_quality_area": "中部",
+    "lat": 24.11884,
+    "lon": 120.65567
+  },
+  {
+    "county": "臺中市",
+    "township": "西區",
+    "air_quality_area": "中部",
+    "lat": 24.14292,
+    "lon": 120.66295
+  },
+  {
+    "county": "臺中市",
+    "township": "北區",
+    "air_quality_area": "中部",
+    "lat": 24.16775,
+    "lon": 120.67395
+  },
+  {
+    "county": "臺中市",
+    "township": "西屯區",
+    "air_quality_area": "中部",
+    "lat": 24.16728,
+    "lon": 120.62558
+  },
+  {
+    "county": "臺中市",
+    "township": "南屯區",
+    "air_quality_area": "中部",
+    "lat": 24.14006,
+    "lon": 120.63465
+  },
+  {
+    "county": "臺中市",
+    "township": "北屯區",
+    "air_quality_area": "中部",
+    "lat": 24.18473,
+    "lon": 120.67837
+  },
+  {
+    "county": "臺中市",
+    "township": "豐原區",
+    "air_quality_area": "中部",
+    "lat": 24.24389,
+    "lon": 120.71
+  },
+  {
+    "county": "臺中市",
+    "township": "東勢區",
+    "air_quality_area": "中部",
+    "lat": 24.26033,
+    "lon": 120.81976
+  },
+  {
+    "county": "臺中市",
+    "township": "大甲區",
+    "air_quality_area": "中部",
+    "lat": 24.35084,
+    "lon": 120.61429
+  },
+  {
+    "county": "臺中市",
+    "township": "清水區",
+    "air_quality_area": "中部",
+    "lat": 24.27017,
+    "lon": 120.55163
+  },
+  {
+    "county": "臺中市",
+    "township": "沙鹿區",
+    "air_quality_area": "中部",
+    "lat": 24.23508,
+    "lon": 120.55813
+  },
+  {
+    "county": "臺中市",
+    "township": "梧棲區",
+    "air_quality_area": "中部",
+    "lat": 24.25666,
+    "lon": 120.52371
+  },
+  {
+    "county": "臺中市",
+    "township": "后里區",
+    "air_quality_area": "中部",
+    "lat": 24.3067,
+    "lon": 120.70257
+  },
+  {
+    "county": "臺中市",
+    "township": "神岡區",
+    "air_quality_area": "中部",
+    "lat": 24.25957,
+    "lon": 120.65323
+  },
+  {
+    "county": "臺中市",
+    "township": "潭子區",
+    "air_quality_area": "中部",
+    "lat": 24.21125,
+    "lon": 120.697
+  },
+  {
+    "county": "臺中市",
+    "township": "大雅區",
+    "air_quality_area": "中部",
+    "lat": 24.23089,
+    "lon": 120.63965
+  },
+  {
+    "county": "臺中市",
+    "township": "新社區",
+    "air_quality_area": "中部",
+    "lat": 24.23553,
+    "lon": 120.80141
+  },
+  {
+    "county": "臺中市",
+    "township": "石岡區",
+    "air_quality_area": "中部",
+    "lat": 24.27669,
+    "lon": 120.77189
+  },
+  {
+    "county": "臺中市",
+    "township": "外埔區",
+    "air_quality_area": "中部",
+    "lat": 24.3338,
+    "lon": 120.64621
+  },
+  {
+    "county": "臺中市",
+    "township": "大安區",
+    "air_quality_area": "中部",
+    "lat": 24.34796,
+    "lon": 120.57837
+  },
+  {
+    "county": "臺中市",
+    "township": "烏日區",
+    "air_quality_area": "中部",
+    "lat": 24.10653,
+    "lon": 120.61558
+  },
+  {
+    "county": "臺中市",
+    "township": "大肚區",
+    "air_quality_area": "中部",
+    "lat": 24.15289,
+    "lon": 120.53757
+  },
+  {
+    "county": "臺中市",
+    "township": "龍井區",
+    "air_quality_area": "中部",
+    "lat": 24.19429,
+    "lon": 120.53763
+  },
+  {
+    "county": "臺中市",
+    "township": "霧峰區",
+    "air_quality_area": "中部",
+    "lat": 24.06282,
+    "lon": 120.69195
+  },
+  {
+    "county": "臺中市",
+    "township": "太平區",
+    "air_quality_area": "中部",
+    "lat": 24.12815,
+    "lon": 120.7102
+  },
+  {
+    "county": "臺中市",
+    "township": "大里區",
+    "air_quality_area": "中部",
+    "lat": 24.10115,
+    "lon": 120.6695
+  },
+  {
+    "county": "臺中市",
+    "township": "和平區",
+    "air_quality_area": "中部",
+    "lat": 24.17658,
+    "lon": 120.87546
+  },
+  {
+    "county": "臺南市",
+    "township": "新營區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.31183,
+    "lon": 120.30843
+  },
+  {
+    "county": "臺南市",
+    "township": "鹽水區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.3218,
+    "lon": 120.25808
+  },
+  {
+    "county": "臺南市",
+    "township": "白河區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.3531,
+    "lon": 120.40753
+  },
+  {
+    "county": "臺南市",
+    "township": "柳營區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.28028,
+    "lon": 120.3037
+  },
+  {
+    "county": "臺南市",
+    "township": "後壁區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.36785,
+    "lon": 120.35319
+  },
+  {
+    "county": "臺南市",
+    "township": "東山區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.32787,
+    "lon": 120.39643
+  },
+  {
+    "county": "臺南市",
+    "township": "麻豆區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.1867,
+    "lon": 120.25039
+  },
+  {
+    "county": "臺南市",
+    "township": "下營區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.23738,
+    "lon": 120.25624
+  },
+  {
+    "county": "臺南市",
+    "township": "六甲區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.23352,
+    "lon": 120.33936
+  },
+  {
+    "county": "臺南市",
+    "township": "官田區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.19499,
+    "lon": 120.30723
+  },
+  {
+    "county": "臺南市",
+    "township": "大內區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.12071,
+    "lon": 120.34887
+  },
+  {
+    "county": "臺南市",
+    "township": "佳里區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.16704,
+    "lon": 120.16897
+  },
+  {
+    "county": "臺南市",
+    "township": "學甲區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.23216,
+    "lon": 120.17423
+  },
+  {
+    "county": "臺南市",
+    "township": "西港區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.12474,
+    "lon": 120.19538
+  },
+  {
+    "county": "臺南市",
+    "township": "七股區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.14247,
+    "lon": 120.13132
+  },
+  {
+    "county": "臺南市",
+    "township": "將軍區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.20065,
+    "lon": 120.15061
+  },
+  {
+    "county": "臺南市",
+    "township": "北門區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.26954,
+    "lon": 120.1173
+  },
+  {
+    "county": "臺南市",
+    "township": "新化區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.04028,
+    "lon": 120.3028
+  },
+  {
+    "county": "臺南市",
+    "township": "善化區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.13408,
+    "lon": 120.28864
+  },
+  {
+    "county": "臺南市",
+    "township": "新市區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.08067,
+    "lon": 120.28696
+  },
+  {
+    "county": "臺南市",
+    "township": "安定區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.12327,
+    "lon": 120.22893
+  },
+  {
+    "county": "臺南市",
+    "township": "山上區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.10532,
+    "lon": 120.34449
+  },
+  {
+    "county": "臺南市",
+    "township": "玉井區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.12549,
+    "lon": 120.45202
+  },
+  {
+    "county": "臺南市",
+    "township": "楠西區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.17587,
+    "lon": 120.47826
+  },
+  {
+    "county": "臺南市",
+    "township": "南化區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.04476,
+    "lon": 120.4697
+  },
+  {
+    "county": "臺南市",
+    "township": "左鎮區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.05866,
+    "lon": 120.40066
+  },
+  {
+    "county": "臺南市",
+    "township": "仁德區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.97417,
+    "lon": 120.24359
+  },
+  {
+    "county": "臺南市",
+    "township": "歸仁區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.96875,
+    "lon": 120.28579
+  },
+  {
+    "county": "臺南市",
+    "township": "關廟區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.96458,
+    "lon": 120.31971
+  },
+  {
+    "county": "臺南市",
+    "township": "龍崎區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.96516,
+    "lon": 120.35675
+  },
+  {
+    "county": "臺南市",
+    "township": "永康區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.02786,
+    "lon": 120.24888
+  },
+  {
+    "county": "臺南市",
+    "township": "東區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.98195,
+    "lon": 120.21591
+  },
+  {
+    "county": "臺南市",
+    "township": "南區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.96294,
+    "lon": 120.18056
+  },
+  {
+    "county": "臺南市",
+    "township": "北區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.00142,
+    "lon": 120.1948
+  },
+  {
+    "county": "臺南市",
+    "township": "安南區",
+    "air_quality_area": "雲嘉南",
+    "lat": 23.04896,
+    "lon": 120.17661
+  },
+  {
+    "county": "臺南市",
+    "township": "安平區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.99639,
+    "lon": 120.16042
+  },
+  {
+    "county": "臺南市",
+    "township": "中西區",
+    "air_quality_area": "雲嘉南",
+    "lat": 22.99404,
+    "lon": 120.1976
+  },
+  {
+    "county": "連江縣",
+    "township": "南竿鄉",
+    "air_quality_area": "馬祖",
+    "lat": 26.1542,
+    "lon": 119.9293
+  },
+  {
+    "county": "連江縣",
+    "township": "北竿鄉",
+    "air_quality_area": "馬祖",
+    "lat": 26.22692,
+    "lon": 119.98852
+  },
+  {
+    "county": "連江縣",
+    "township": "莒光鄉",
+    "air_quality_area": "馬祖",
+    "lat": 25.97355,
+    "lon": 119.92459
+  },
+  {
+    "county": "連江縣",
+    "township": "東引鄉",
+    "air_quality_area": "馬祖",
+    "lat": 26.36915,
+    "lon": 120.48158
+  },
+  {
+    "county": "金門縣",
+    "township": "金城鎮",
+    "air_quality_area": "金門",
+    "lat": 24.43436,
+    "lon": 118.31243
+  },
+  {
+    "county": "金門縣",
+    "township": "金沙鎮",
+    "air_quality_area": "金門",
+    "lat": 24.49056,
+    "lon": 118.40496
+  },
+  {
+    "county": "金門縣",
+    "township": "金湖鎮",
+    "air_quality_area": "金門",
+    "lat": 24.44304,
+    "lon": 118.40891
+  },
+  {
+    "county": "金門縣",
+    "township": "金寧鄉",
+    "air_quality_area": "金門",
+    "lat": 24.45256,
+    "lon": 118.3267
+  },
+  {
+    "county": "金門縣",
+    "township": "烈嶼鄉",
+    "air_quality_area": "金門",
+    "lat": 24.43115,
+    "lon": 118.23633
+  },
+  {
+    "county": "金門縣",
+    "township": "烏坵鄉",
+    "air_quality_area": "金門",
+    "lat": 24.99284,
+    "lon": 119.44598
+  }
+]
